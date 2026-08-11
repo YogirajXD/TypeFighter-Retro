@@ -42,3 +42,20 @@ All limbs are simulated using a spring-damping physics algorithm rather than rig
      ```
      And visit `http://localhost:8080` in your browser.
 
+---
+
+## 📂 Project Architecture
+
+```
+├── index.html       # Game view layout & DOM overlays (HUD, main menu, modals)
+├── style.css        # Design system styles, typography, and animation keyframes
+├── LICENSE          # MIT License
+├── README.md        # Documentation
+└── js/
+    ├── audio.js     # Web Audio API retro chiptune synthesizer and voice manager
+    ├── words.js     # Dictionary containing categorized words and trick-mapped poses
+    ├── stickman.js  # Canvas loop, elastic spring joints, particles, and camera zoom
+    └── game.js      # Core combat state machine, inputs, statistics, and AI loop
+```
+
+
