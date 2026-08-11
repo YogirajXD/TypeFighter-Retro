@@ -88,6 +88,14 @@ To execute acrobatic martial arts moves, type the target prompt words flawlessly
 - **Dynamic Web Audio Synthesizer**: Procedural oscillator synthesis generates clean chiptune sound effects, custom hit impact thuds, and dynamic tempo BGM tracks.
 - **Yuji English voice synthesis**: Triggers a pitch-modulated, bass-reverberating "BLACK FLASH!" spoken voice audio alert using native web speech engines on critical impact.
 
+---
+
+## 📄 License & Contributions
+
+- Developed by **[YogirajXD](https://github.com/YogirajXD)** (byogiraj455@gmail.com).
+- Released under the [MIT License](LICENSE). Contributions, bug reports, and pull requests are welcome!
+
+
 
 
 
