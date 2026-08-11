@@ -81,6 +81,14 @@ To execute acrobatic martial arts moves, type the target prompt words flawlessly
 - **Dynamic Camera Tracking**: High-zoom camera tracking (scaling up to **1.35x**) that scales automatically based on fighter distance.
 - **Micro-Animations**: Shaking prompts on typos, pop-up combo counters, and screen-shake vibration levels corresponding to attack impacts.
 
+---
+
+## 🔊 Sound Design & Voice Synthesis
+
+- **Dynamic Web Audio Synthesizer**: Procedural oscillator synthesis generates clean chiptune sound effects, custom hit impact thuds, and dynamic tempo BGM tracks.
+- **Yuji English voice synthesis**: Triggers a pitch-modulated, bass-reverberating "BLACK FLASH!" spoken voice audio alert using native web speech engines on critical impact.
+
+
 
 
 
