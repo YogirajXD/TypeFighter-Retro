@@ -58,4 +58,20 @@ All limbs are simulated using a spring-damping physics algorithm rather than rig
     └── game.js      # Core combat state machine, inputs, statistics, and AI loop
 ```
 
+---
+
+## 🕹️ Controls & Tricks Guide
+
+To execute acrobatic martial arts moves, type the target prompt words flawlessly:
+
+| Target Prompt | Move Type | Acrobatics Performed | Damage Rating |
+| :--- | :--- | :--- | :--- |
+| **`UPPERCUT`** | Dragon Uppercut | Launches high into air with rising fist, juggling target | High |
+| **`TORNADO`** | Flying Tornado Kick | 360-degree aerial spin kick across screen | High |
+| **`SUPERMAN`** / **`PUNCH`** | Superman Dash | Horizontal flying sprint punch pushing target back | Medium |
+| **`HEADBUTT`** / **`SLAM`** | Headbutt Somersault | Heavy forward headbutt ending in backflip | Medium |
+| **`SWEEP`** | Sweep & Juggle | Low-leg sweep launching opponent into juggle state | Low-Medium |
+| **`BLACK FLASH IMPACT`** | Black Flash Finisher | 1-frame screen flash, hit-stop, red-outlined crack lightning | Extreme |
+
+
 
