@@ -1,10 +1,10 @@
-# 🥊 TYPE FIGHTER: Flawless Black Flash Edition
+# 🥊 TYPE FIGHTER
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![HTML5 / Canvas](https://img.shields.io/badge/Tech-HTML5%20Canvas-orange)](index.html)
 [![Web Audio API](https://img.shields.io/badge/Audio-Web%20Audio%20API-blue)](js/audio.js)
 
-**Type Fighter** is an immersive, high-fidelity HTML5 Canvas typing-combat game inspired by the mechanics of *Shadow Fight 2* and the cinematic choreography of *Jujutsu Kaisen*. Players execute high-speed martial arts combos by typing target letters, culminating in the devastating **Black Flash** when typing flawlessly with rhythm.
+**Type Fighter** is an immersive, high-fidelity HTML5 Canvas typing-combat game. Players execute high-speed martial arts combos by typing target letters, culminating in the devastating **Black Flash** when typing flawlessly with rhythm.
 
 ---
 
