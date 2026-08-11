@@ -12,7 +12,8 @@ const DICTIONARY = {
     { text: "DASH", trick: "SUPERMAN_PUNCH", label: "🏃 DASH STRIKE" },
     { text: "HIT", trick: "SUPERMAN_PUNCH", label: "💥 HARD HIT" },
     { text: "RUSH", trick: "SUPERMAN_PUNCH", label: "⚡ PHANTOM RUSH" },
-    { text: "SWEEP", trick: "SWEEP_JUGGLE", label: "🦵 SWEEP & JUGGLE" }
+    { text: "SWEEP", trick: "SWEEP_JUGGLE", label: "🦵 SWEEP & JUGGLE" },
+    { text: "CLAW", trick: "SUPERMAN_PUNCH", label: "🐾 TIGER CLAW" }
   ],
 
   // Medium Words (6-8 letters) -> Dragon Uppercuts & Tornado Kicks
@@ -24,7 +25,9 @@ const DICTIONARY = {
     { text: "SHATTER", trick: "DRAGON_UPPERCUT", label: "💥 SHATTERING UPPERCUT" },
     { text: "TEMPEST", trick: "TORNADO_KICK", label: "🌪️ TEMPEST KICK" },
     { text: "BEHEAD", trick: "SUPERMAN_PUNCH", label: "💥 DECAPITATOR PUNCH" },
-    { text: "IRONFIST", trick: "SUPERMAN_PUNCH", label: "👊 IRON FIST DASH" }
+    { text: "IRONFIST", trick: "SUPERMAN_PUNCH", label: "👊 IRON FIST DASH" },
+    { text: "CLEAVE", trick: "SUPERMAN_PUNCH", label: "😈 DEMONIC CLEAVE" },
+    { text: "DISMANTLE", trick: "SUPERMAN_PUNCH", label: "😈 CURSED DISMANTLE" }
   ],
 
   // Long Words (9-13 letters) -> Black Flash & Ultimate Combos
@@ -33,7 +36,9 @@ const DICTIONARY = {
     { text: "FLYING DRAGON KICK", trick: "TORNADO_KICK", label: "🐉 FLYING TORNADO DRAGON" },
     { text: "ULTIMATE UPPERCUT", trick: "DRAGON_UPPERCUT", label: "🐉 ULTIMATE RISING UPPERCUT" },
     { text: "SHADOW REAPER STRIKE", trick: "SUPERMAN_PUNCH", label: "⚡ SHADOW REAPER DASH" },
-    { text: "BLACK FLASH IMPACT", trick: "BLACK_FLASH", label: "🖤 JJK BLACK FLASH" }
+    { text: "BLACK FLASH IMPACT", trick: "BLACK_FLASH", label: "🖤 JJK BLACK FLASH" },
+    { text: "LIMITLESS INFINITY", trick: "DRAGON_UPPERCUT", label: "👁️ LIMITLESS INFINITY" },
+    { text: "HOLLOW PURPLE BLAST", trick: "BLACK_FLASH", label: "🟣 HOLLOW PURPLE Finisher" }
   ]
 };
 
