@@ -16,3 +16,29 @@ Unlike traditional typing games that wait for whole words, every keystroke in **
 ### 2. Flawless Black Flash Rule
 - **Perfect Keystrokes**: Any typo instantly resets the **Black Flash Gauge** to 0 and cancels combat readiness.
 - **Rhythm Streak**: Flawless, rapid key entries (<220ms) fill the gauge. At 100% capacity, the next word finisher unleashes a JJK-inspired **Black Flash**—slowing time, flashing the screen, and playing Yuji Itadori's English "BLACK FLASH!" vocal impact.
+
+### 3. Shadow Fight 2 Physics & Silhouette Visuals
+- **Always-Facing Logic**: Dynamic relative position tracking guarantees that the player and opponent always face each other during leaps, cross-ups, and wall jumps.
+- **Strict Boundary Control**: Absolute boundary checking prevents characters from clipping out of the map or going off-screen.
+- **Sleek Silhouettes**: High-contrast jet-black fighters contrasted against retro warm arcade background gradients with glowing eye markers and dynamic wind-fluttering scarves.
+
+### 4. Dynamic Spring Animation Engine
+All limbs are simulated using a spring-damping physics algorithm rather than rigid keyframes. Bending joints feature organic recoil momentum, drag inertia, and weight shifts that make punches, kicks, flips, and hit stumbles feel physically grounded and satisfying.
+
+---
+
+## 🚀 Quick Start
+
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/YogirajXD/TypeFighter-Retro.git
+   cd TypeFighter-Retro
+   ```
+2. Launch the application:
+   - Double-click `index.html` to open directly in any modern desktop browser.
+   - Or run a local HTTP server:
+     ```bash
+     python -m http.server 8080
+     ```
+     And visit `http://localhost:8080` in your browser.
+
