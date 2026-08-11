@@ -73,5 +73,14 @@ To execute acrobatic martial arts moves, type the target prompt words flawlessly
 | **`SWEEP`** | Sweep & Juggle | Low-leg sweep launching opponent into juggle state | Low-Medium |
 | **`BLACK FLASH IMPACT`** | Black Flash Finisher | 1-frame screen flash, hit-stop, red-outlined crack lightning | Extreme |
 
+---
+
+## 🎨 Visual Aesthetics & HUD Design
+
+- **Retro Warm Arcade Palette**: Features cream/tan backgrounds, warm sunset gradients, and silhouette styling.
+- **Dynamic Camera Tracking**: High-zoom camera tracking (scaling up to **1.35x**) that scales automatically based on fighter distance.
+- **Micro-Animations**: Shaking prompts on typos, pop-up combo counters, and screen-shake vibration levels corresponding to attack impacts.
+
+
 
 
