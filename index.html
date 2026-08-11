@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TYPE FIGHTER - Shadow Fight 2 Arena & Flawless Black Flash Edition</title>
+  <meta name="description" content="A Shadow Fight 2 style typing fighting game featuring hyper-fluid kinetic physics, always-facing orientation, Yuji English Black Flash voice lines, and zero-error flawless typing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik+Mono+One&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-container">
+    
+    <!-- START / MAIN MENU OVERLAY -->
+    <div id="menu-overlay" class="overlay active">
+      <div class="menu-card">
+        <div class="logo-box">
+          <div class="logo-subtitle">SHADOW FIGHT 2 TYPING ARENA</div>
+          <h1 class="logo-title">TYPE<span class="highlight">FIGHTER</span></h1>
+          <div class="logo-badge">FLAWLESS BLACK FLASH EDITION</div>
+        </div>
+
+        <div class="demo-teaser">
+          <div class="badge-tag">SHADOW FIGHT 2 KINETIC COMBAT</div>
+          <p class="teaser-text">Hyper-fluid silhouette physics, always-facing orientation, and flawless zero-error BLACK FLASH strikes!</p>
+        </div>
+
+        <!-- DIFFICULTY SELECTOR -->
+        <div class="difficulty-section">
+          <label class="section-label">SELECT DIFFICULTY</label>
+          <div class="difficulty-options">
+            <button class="diff-btn" data-diff="easy">
+              <span class="diff-name">NOVICE</span>
+              <span class="diff-desc">Relaxed timing & light AI</span>
+            </button>
+            <button class="diff-btn active" data-diff="medium">
+              <span class="diff-name">WARRIOR</span>
+              <span class="diff-desc">Balanced combat cadence</span>
+            </button>
+            <button class="diff-btn" data-diff="hard">
+              <span class="diff-name">MASTER</span>
+              <span class="diff-desc">Fast AI & short windows</span>
+            </button>
+            <button class="diff-btn" data-diff="nightmare">
+              <span class="diff-name">SPEED DEMON</span>
+              <span class="diff-desc">Relentless typing frenzy!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- OPPONENT SELECTION -->
+        <div class="character-section">
+          <label class="section-label">CHOOSE SHADOW FIGHTER OPPONENT</label>
+          <div class="character-options">
+            <button class="char-btn active" data-char="shadow">
+              <span class="char-avatar shadow-avatar"></span>
+              <span class="char-info">
+                <strong>SHADOW NINJA</strong>
+                <small>Balanced Martial Artist</small>
+              </span>
+            </button>
+            <button class="char-btn" data-char="blaze">
+              <span class="char-avatar blaze-avatar"></span>
+              <span class="char-info">
+                <strong>SHADOW BRAWLER</strong>
+                <small>Aggressive & Fast</small>
+              </span>
+            </button>
+            <button class="char-btn" data-char="titan">
+              <span class="char-avatar titan-avatar"></span>
+              <span class="char-info">
+                <strong>SHADOW GOLIATH</strong>
+                <small>Heavy Hit Points</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BEST STATS BANNER -->
+        <div id="menu-stats" class="menu-stats">
+          <div class="stat-pill">BEST WPM: <span id="best-wpm-val">0</span></div>
+          <div class="stat-pill">MAX COMBO: <span id="best-combo-val">0x</span></div>
+          <div class="stat-pill">VICTORIES: <span id="wins-val">0</span></div>
+        </div>
+
+        <div class="action-row">
+          <button id="start-btn" class="btn btn-primary pulse">FIGHT!</button>
+          <button id="audio-toggle-menu" class="btn btn-secondary">🔊 SOUND: ON</button>
+        </div>
+
+        <div class="controls-hint">
+          <span>⚠️ ONE TYPO cancels Black Flash! Flawless typing unleashes Yuji's "BLACK FLASH!" voice line.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAMEPLAY HUD & CANVAS -->
+    <div id="game-view" class="game-view">
+      
+      <!-- TOP HUD: HEALTH BARS & ROUND INFO -->
+      <div id="hud-top" class="hud-top">
+        
+        <!-- PLAYER HUD (LEFT) -->
+        <div class="fighter-hud player-hud">
+          <div class="fighter-meta">
+            <span class="fighter-name">PLAYER (YOU)</span>
+            <span class="fighter-hp-num" id="player-hp-num">100 HP</span>
+          </div>
+          <div class="hp-bar-outer">
+            <div id="player-hp-fill" class="hp-bar-fill player-fill" style="width: 100%;"></div>
+            <div id="player-hp-damage" class="hp-bar-damage" style="width: 100%;"></div>
+          </div>
+          
+          <!-- ACCESSIBLE BLACK FLASH GAUGE -->
+          <div class="black-flash-gauge-container">
+            <div class="bf-gauge-label">⚡ FLAWLESS BLACK FLASH GAUGE</div>
+            <div class="bf-gauge-track">
+              <div id="black-flash-gauge-fill" class="bf-gauge-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="fighter-sub-stats">
+            <span class="stat-label">WPM: <strong id="live-wpm">0</strong></span>
+            <span class="stat-label">ACCURACY: <strong id="live-acc">100%</strong></span>
+          </div>
+        </div>
+
+        <!-- VS & TIMER & ROUND BADGE -->
+        <div class="center-hud">
+          <div class="round-badge" id="round-badge">ROUND 1</div>
+          <div class="vs-text">VS</div>
+          <div class="timer-box" id="match-timer">90</div>
+        </div>
+
+        <!-- OPPONENT HUD (RIGHT) -->
+        <div class="fighter-hud opponent-hud">
+          <div class="fighter-meta">
+            <span class="fighter-hp-num" id="opponent-hp-num">100 HP</span>
+            <span class="fighter-name" id="opponent-name-display">SHADOW NINJA</span>
+          </div>
+          <div class="hp-bar-outer opponent-outer">
+            <div id="opponent-hp-fill" class="hp-bar-fill opponent-fill" style="width: 100%;"></div>
+            <div id="opponent-hp-damage" class="hp-bar-damage" style="width: 100%;"></div>
+          </div>
+          <div class="fighter-sub-stats right-align">
+            <span class="stat-label">DIFFICULTY: <strong id="hud-diff-label">WARRIOR</strong></span>
+            <span class="stat-label">AI CHARGE: <strong id="ai-status-label">READY</strong></span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MAIN FIGHTING CANVAS -->
+      <div class="canvas-wrapper" id="canvas-wrapper">
+        <canvas id="fight-canvas" width="1024" height="576"></canvas>
+
+        <!-- FLOATING ANNOUNCER OVERLAY -->
+        <div id="announcer-overlay" class="announcer-overlay hidden">
+          <div id="announcer-text" class="announcer-text">FIGHT!</div>
+        </div>
+
+        <!-- COMBO MULTIPLIER FLOATING DISPLAY -->
+        <div id="combo-display" class="combo-display hidden">
+          <span id="combo-count-text">COMBO x3!</span>
+          <span id="combo-multiplier-sub">DAMAGE 1.5x</span>
+        </div>
+
+        <!-- COMBO BROKEN BANNER -->
+        <div id="combo-broken-banner" class="combo-broken-banner hidden">
+          COMBO BROKEN!
+        </div>
+
+        <!-- AI ATTACK WARNING BAR OVER OPPONENT -->
+        <div id="ai-warning-bar-container" class="ai-warning-bar-container hidden">
+          <div class="ai-warning-label">AI ATTACKING! TYPE FAST TO COUNTER!</div>
+          <div class="ai-warning-track">
+            <div id="ai-warning-fill" class="ai-warning-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM HUD: TYPING PROMPT PROMINENT DISPLAY -->
+      <div id="hud-bottom" class="hud-bottom">
+        <div class="prompt-container" id="prompt-container">
+          <div class="prompt-header">
+            <span id="move-type-badge" class="badge jab-badge">🥊 SHADOW STRIKE</span>
+            <span id="move-dmg-est" class="badge-info">COMBO 1.0x</span>
+          </div>
+
+          <!-- THE ACTIVE WORD / PHRASE WITH COLOR CODED CHARACTERS -->
+          <div id="prompt-box" class="prompt-box">
+            <span id="typed-text" class="typed-text"></span><span id="untyped-text" class="untyped-text">UPPERCUT</span>
+          </div>
+
+          <div class="prompt-footer">
+            <div class="keyboard-visual-hint">Flawless typing activates Yuji's "BLACK FLASH!" Voice Line! [Esc to Pause]</div>
+            <button id="in-game-audio-btn" class="mini-audio-btn">🔊</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAUSE MENU OVERLAY -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="menu-card modal-card">
+        <h2 class="modal-title">PAUSED</h2>
+        <div class="action-column">
+          <button id="resume-btn" class="btn btn-primary">RESUME MATCH</button>
+          <button id="restart-btn" class="btn btn-secondary">RESTART ROUND</button>
+          <button id="quit-btn" class="btn btn-danger">QUIT TO MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VICTORY / DEFEAT MODAL OVERLAY -->
+    <div id="end-overlay" class="overlay hidden">
+      <div class="menu-card modal-card end-card">
+        <div id="end-title" class="end-title KO-VICTORY">VICTORY!</div>
+        <div id="end-subtitle" class="end-subtitle">YOU DEFEATED THE OPPONENT</div>
+
+        <div class="match-stats-grid">
+          <div class="stat-card">
+            <span class="stat-card-title">AVERAGE WPM</span>
+            <span class="stat-card-val" id="end-wpm">74</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-title">MAX COMBO</span>
+            <span class="stat-card-val" id="end-combo">12x</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-title">ACCURACY</span>
+            <span class="stat-card-val" id="end-acc">96%</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-title">ROUNDS WON</span>
+            <span class="stat-card-val" id="end-rounds">2 - 0</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="rematch-btn" class="btn btn-primary pulse">REMATCH</button>
+          <button id="menu-return-btn" class="btn btn-secondary">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/audio.js"></script>
+  <script src="js/words.js"></script>
+  <script src="js/stickman.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
